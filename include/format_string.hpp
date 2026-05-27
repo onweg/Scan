@@ -1,15 +1,19 @@
 #pragma once
 
 #include <expected>
-
 #include "types.hpp"
 
 namespace stdx::details {
 
-// Шаблонный класс для хранения форматирующей строчки и ее особенностей
-// ваш код здесь
+template <fixed_string fix_str>
 class format_string {
-    // ваш код здесь
+  private:
+    static consteval std::expected<size_t, parse_error> get_number_placeholders();
+  public:
+    static constexpr auto fixed_string = fix_str;
+    static constexpr auto number_placeholders = get_number_placeholders();
+  
+
 };
 
 // Пользовательский литерал
@@ -23,10 +27,10 @@ class format_string {
 
 // Функция для получения количества плейсхолдеров и проверки корректности формирующей строки
 // Функция закомментирована, так как еще не реализованы классы, которые она использует
-/*
+
 // Сделайте эту свободную функцию методом класса format_string
 template<fixed_string str>
-consteval std::expected<size_t, parse_error> get_number_placeholders() {
+consteval std::expected<size_t, parse_error> format_string<str>::get_number_placeholders() {
     constexpr size_t N = str.size();
     if (!N)
         return 0;
@@ -84,13 +88,15 @@ consteval std::expected<size_t, parse_error> get_number_placeholders() {
 
     return placeholder_count;
 }
-*/
+
 
 // Функция для получения позиций плейсхолдеров
 
-// ваш код здесь
-void get_placeholder_positions() {  // сигнатуру тоже нужно изменить
-    // ваш код здесь
-}
+// static auto placeholder_positions = get_placeholder_positions();
+
+// template <typename T>
+// static std::array<pair<T, T>> get_placeholder_positions() {
+
+// }
 
 } // namespace stdx::details
